@@ -7,6 +7,56 @@
     <title>Услуги и сервисы</title>
   </head>
   <body class="page">
+    <aside class="sidebar" aria-label="Боковое меню">
+      <div class="sidebar__top">
+        <button class="sidebar__button" type="button" aria-label="Закрыть меню">
+          <img class="sidebar__icon" src="/src/assets/img/icon-close.svg" alt="" width="40" height="40" />
+        </button>
+        <a class="sidebar__logo" href="/" aria-label="CPS, на главную">
+          <img class="sidebar__logo-img" src="/src/assets/img/logo.svg" alt="CPS" width="68" height="36" />
+        </a>
+        <button class="sidebar__button sidebar__button--search" type="button" aria-label="Поиск">
+          <img class="sidebar__icon" src="/src/assets/img/icon-search.svg" alt="" width="40" height="40" />
+        </button>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Основное меню">
+        <ul class="sidebar__list">
+          <li class="sidebar__item">
+            <a class="sidebar__link sidebar__link--active" href="#" aria-current="page">Ремонт техники</a>
+          </li>
+          <li class="sidebar__item"><a class="sidebar__link" href="#">Услуги и сервисы</a></li>
+          <li class="sidebar__item"><a class="sidebar__link" href="#">Корпоративным клиентам</a></li>
+          <li class="sidebar__item"><a class="sidebar__link" href="#">Продавцам техники</a></li>
+          <li class="sidebar__item"><a class="sidebar__link" href="#">Партнерам</a></li>
+          <li class="sidebar__item"><a class="sidebar__link" href="#">Производителям</a></li>
+          <li class="sidebar__item"><a class="sidebar__link" href="#">Наши сервисные центры</a></li>
+          <li class="sidebar__item"><a class="sidebar__link" href="#">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__bottom">
+        <div class="sidebar__contacts">
+          <a class="sidebar__button" href="#" aria-label="Позвонить">
+            <img class="sidebar__icon" src="/src/assets/img/icon-phone.svg" alt="" width="40" height="40" />
+          </a>
+          <a class="sidebar__button" href="#" aria-label="Написать">
+            <img class="sidebar__icon" src="/src/assets/img/icon-chat.svg" alt="" width="40" height="40" />
+          </a>
+          <a class="sidebar__button" href="#" aria-label="Личный кабинет">
+            <img class="sidebar__icon" src="/src/assets/img/icon-user.svg" alt="" width="40" height="40" />
+          </a>
+        </div>
+        <a class="sidebar__mail" href="mailto:mail@cps.com">mail@cps.com</a>
+        <a class="sidebar__phone" href="tel:88008908900">8 800 890 8900</a>
+        <ul class="sidebar__langs">
+          <li><a class="sidebar__lang sidebar__lang--active" href="#">RU</a></li>
+          <li><a class="sidebar__lang" href="#">EN</a></li>
+          <li><a class="sidebar__lang" href="#">CH</a></li>
+        </ul>
+      </div>
+    </aside>
+
     <div class="page__container">
       <header class="header">
         <div class="header__bar">

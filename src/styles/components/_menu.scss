@@ -13,16 +13,16 @@
   }
 
   &__list {
-    display: flex;
-    gap: 8px;
-    margin: 0;
-    padding: 0 16px;
-    list-style: none;
-    overflow-x: auto;
-    scrollbar-width: none;
+    display: flex; // пункты меню встают в один ряд
+    gap: 8px; // расстояние между пунктами
+    margin: 0; // убираем стандартные отступы списка...
+    padding: 0 16px; // ...и оставляем только поля слева и справа
+    list-style: none; // убираем маркеры (точки) у списка
+    overflow-x: auto; // если пункты не помещаются, меню прокручивается вбок
+    scrollbar-width: none; // прячет полосу прокрутки (Firefox)
 
     &::-webkit-scrollbar {
-      display: none;
+      display: none; // то же самое для Chrome и Safari
     }
 
     @include from-tablet {
@@ -30,26 +30,26 @@
     }
 
     @include from-desktop {
-      flex-wrap: wrap;
+      flex-wrap: wrap; // пункты могут переноситься на новую строку
       padding: 0 32px;
-      overflow: visible;
+      overflow: visible; // прокрутка больше не нужна
     }
   }
 
   &__item {
-    flex: 0 0 auto;
+    flex: 0 0 auto; // пункт не сжимается и не растягивается: ширина по тексту
   }
 
   &__link {
-    display: block;
+    display: block; // кликабельной становится вся область, а padding работает полностью
     padding: 9px 16px;
-    border: 1px solid transparent;
-    border-radius: 4px;
+    border: 1px solid transparent; // прозрачная рамка: у активного пункта рамка видна, и размер не прыгает
+    border-radius: 4px; // скругление углов
     font-size: 16px;
     line-height: 18px;
     color: $color-muted;
-    text-decoration: none;
-    white-space: nowrap;
+    text-decoration: none; // убираем подчёркивание у ссылки
+    white-space: nowrap; // текст пункта не переносится на другую строку
 
     &--active {
       color: $color-teal-dark;

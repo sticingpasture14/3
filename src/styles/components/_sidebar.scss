@@ -1,0 +1,152 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Боковое меню: ширина 320px, прижато к левому краю экрана на любых экранах
+.sidebar {
+  position: fixed; // остаётся на месте, даже когда страницу прокручивают
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100; // поверх остального содержимого страницы
+  display: flex;
+  flex-direction: column;
+  width: $sidebar-width;
+  padding: 24px 0 32px;
+  font-family: $font-main;
+  background: $color-white;
+  box-shadow: 8px 0 24px rgba(34, 40, 90, 0.18); // мягкая тень справа от блока
+
+  // Верхняя строка: закрыть, логотип, поиск
+  &__top {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+  }
+
+  &__logo {
+    display: block;
+    margin-left: 20px;
+    line-height: 0;
+  }
+
+  &__logo-img {
+    display: block;
+    width: auto;
+    height: 36px;
+  }
+
+  // Круглые розовые кнопки: плавное изменение при наведении (filter + transition)
+  &__button {
+    display: block;
+    padding: 0;
+    border: 0;
+    line-height: 0;
+    background: none;
+    cursor: pointer;
+    transition: filter 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+      filter: brightness(1.15);
+    }
+
+    &--search {
+      margin-left: auto; // отодвигает лупу к правому краю
+    }
+  }
+
+  &__icon {
+    display: block;
+    width: 40px;
+    height: 40px;
+  }
+
+  // Навигация: занимает всё свободное место между верхом и низом
+  &__nav {
+    flex: 1 1 auto;
+    margin-top: 24px;
+    overflow-y: auto;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__link {
+    display: block;
+    padding: 18px 24px;
+    font-size: 14px;
+    line-height: 20px;
+    color: $color-title;
+    text-decoration: none;
+
+    // Бирюзовая полоска слева у активной ссылки
+    &--active {
+      color: $color-muted;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 4px;
+        height: 28px;
+        background: $color-teal;
+        transform: translateY(-50%); // центрирует полоску по вертикали
+      }
+    }
+  }
+
+  // Нижняя часть блока: контакты, почта, телефон, языки
+  &__bottom {
+    padding: 0 24px;
+  }
+
+  &__contacts {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__mail {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    color: $color-title;
+    text-decoration: none;
+  }
+
+  &__phone {
+    display: block;
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 28px;
+    color: $color-title;
+    text-decoration: none;
+  }
+
+  &__langs {
+    display: flex;
+    gap: 12px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__lang {
+    font-size: 14px;
+    color: $color-title;
+    text-decoration: none;
+
+    &--active {
+      color: $color-muted;
+    }
+  }
+}

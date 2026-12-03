@@ -1,29 +1,34 @@
-@use 'variables' as *;
+@use 'variables' as *; // подключает переменные, as * позволяет писать $breakpoint-tablet без префикса
 
+// Миксин заготовка стилей. Подключается строкой @include flex-center;
 @mixin flex-center {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: center; // выравнивание по горизонтали
+  align-items: center; // выравнивание по вертикали
 }
 
+// Старый подход (desktop-first): стили действуют до 1024px включительно
 @mixin tablet {
   @media (max-width: $breakpoint-tablet) {
-    @content;
+    @content; // сюда подставится код, который пишешь внутри @include tablet { чета там }
   }
 }
 
+// То же, но до 640px включительно (телефон)
 @mixin mobile {
   @media (max-width: $breakpoint-mobile) {
     @content;
   }
 }
 
+// Новый подход (mobile-first): стили действуют от 768px и шире
 @mixin from-tablet {
   @media (min-width: $screen-tablet) {
     @content;
   }
 }
 
+// компьютер
 @mixin from-desktop {
   @media (min-width: $screen-desktop) {
     @content;

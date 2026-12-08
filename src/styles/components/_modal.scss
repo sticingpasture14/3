@@ -1,0 +1,97 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Боковая панель справа (формы Обратная связь и Заказать звонок)
+.modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100; // как у бокового меню: поверх вуали
+  display: flex;
+  flex-direction: column; // крестик сверху, содержимое под ним
+  width: 320px;
+  font-family: $font-main;
+  background: $color-white;
+  box-shadow: -8px 0 24px rgba(34, 40, 90, 0.18); // тень слева от панели
+  transform: translateX(100%); // спрятана за правым краем экрана
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s 0.3s;
+
+  @include from-tablet {
+    width: 420px;
+  }
+
+  &--open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s;
+  }
+
+  &__close {
+    flex-shrink: 0;
+    align-self: flex-start; // кнопка не растягивается на всю ширину
+    margin: 24px 0 0 16px;
+    padding: 0;
+    border: 0;
+    line-height: 0;
+    background: none;
+    cursor: pointer;
+    transition: filter 0.3s ease; // плавное изменение при наведении, как у кнопок меню
+
+    &:hover,
+    &:focus-visible {
+      filter: brightness(1.15);
+    }
+
+    @include from-tablet {
+      position: absolute; // на планшете и больше крестик выезжает за левый край панели
+      top: 24px;
+      right: 100%; // правый край кнопки = левый край панели
+      margin: 0 24px 0 0;
+    }
+  }
+
+  &__icon {
+    display: block;
+    width: 40px;
+    height: 40px;
+  }
+
+  // Прокручивается только содержимое, а крестик остаётся на месте
+  &__content {
+    flex: 1 1 auto;
+    padding: 0 16px 24px;
+    overflow-y: auto;
+
+    @include from-tablet {
+      padding: 24px 24px 24px;
+    }
+  }
+
+  &__title {
+    position: relative;
+    margin: 24px -16px; // отрицательные отступы тянут заголовок к краям панели
+    padding-left: 16px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 28px;
+    color: $color-title;
+
+    // Бирюзовая полоска слева, как в заголовке страницы
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: $color-teal;
+    }
+
+    @include from-tablet {
+      margin: 0 -24px 24px;
+      padding-left: 24px;
+    }
+  }
+}

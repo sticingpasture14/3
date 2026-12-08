@@ -1,0 +1,27 @@
+@use '../variables' as *;
+
+// Светлая вуаль на всю страницу: появляется за открытой панелью
+.overlay {
+  position: fixed; // привязана к экрану, а не к странице
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0; // четыре нуля растягивают блок на весь экран
+  z-index: 90; // ниже панелей (100), но выше страницы
+  background: rgba($color-white, 0.85); // белый цвет с прозрачностью 85%
+  opacity: 0; // по умолчанию невидима
+  visibility: hidden; // и не реагирует на клики
+  transition: opacity 0.3s ease, visibility 0s 0.3s; // плавно гаснет, потом выключается
+
+  &--open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0s;
+  }
+}
+
+// Пока открыта панель, страница под ней не прокручивается
+// (page - блок из _page.scss, здесь добавляеся ему модификатор)
+.page--locked {
+  overflow: hidden;
+}

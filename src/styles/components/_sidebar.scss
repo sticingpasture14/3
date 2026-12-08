@@ -1,7 +1,7 @@
 @use '../variables' as *;
 @use '../mixins' as *;
 
-// Боковое меню: ширина 320px, прижато к левому краю экрана на любых экранах
+// Боковое меню: ширина 320px, прижато к левому краю экрана; по умолчанию спрятано за краем
 .sidebar {
   position: fixed; // остаётся на месте, даже когда страницу прокручивают
   top: 0;
@@ -15,6 +15,27 @@
   font-family: $font-main;
   background: $color-white;
   box-shadow: 8px 0 24px rgba(34, 40, 90, 0.18); // мягкая тень справа от блока
+  transform: translateX(-100%); // сдвигаем блок влево на всю его ширину, за пределы экрана
+  visibility: hidden; // спрятанное меню нельзя выбрать клавишей Tab
+  transition: transform 0.3s ease, visibility 0s 0.3s; // visibility выключает после того, как меню уехало
+
+  // Меню открыто: возвращаем на место
+  &--open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s; // visibility включает сразу
+  }
+
+
+  // На компьютере меню не прячется: стоит слева постоянно
+  @include from-desktop {
+    width: $sidebar-width-desktop;
+    z-index: 80; // ниже вуали (90): при открытой форме вуаль закрывает и меню
+    box-shadow: none;
+    transform: none; // не уезжает за край экрана
+    visibility: visible;
+    transition: none;
+  }
 
   // Верхняя строка: закрыть, логотип, поиск
   &__top {
@@ -27,6 +48,10 @@
     display: block;
     margin-left: 20px;
     line-height: 0;
+
+    @include from-desktop {
+      margin-left: 0; // крестика нет, логотип стоит у левого края
+    }
   }
 
   &__logo-img {
@@ -52,6 +77,12 @@
 
     &--search {
       margin-left: auto; // отодвигает лупу к правому краю
+    }
+
+    &--close {
+      @include from-desktop {
+        display: none; // на компьютере меню всегда открыто, закрывать нечего
+      }
     }
   }
 
@@ -80,11 +111,15 @@
 
   &__link {
     display: block;
-    padding: 18px 24px;
+    padding: 11px 24px; // высота пункта 42px, как на макете
     font-size: 14px;
     line-height: 20px;
     color: $color-title;
     text-decoration: none;
+
+    @include from-desktop {
+      padding: 14px 24px; // на компьютере пункты чуть свободнее: 48px
+    }
 
     // Бирюзовая полоска слева у активной ссылки
     &--active {

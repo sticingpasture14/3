@@ -3,7 +3,7 @@ $color-bg: #1a1a1a;
 $color-text: #f0f0f0;
 $color-accent: #6c4cff;
 
-// Цвета (светлая страница Услуги и сервисы)
+// Цвета (светлая страница «Услуги и сервисы»)
 $color-page-bg: #f6f6f6;
 $color-white: #fff;
 $color-teal: #2ee6d0;
@@ -22,13 +22,15 @@ $font-main: Arial, sans-serif;
 $container-width: 1200px;
 $page-width: 1120px;
 $sidebar-width: 320px;
+$sidebar-width-desktop: 276px; // ширина меню на компьютере (по макету, Dev Mode)
 
 // Точки перелома для max-width (старые компоненты)
 $breakpoint-tablet: 1024px;
 $breakpoint-mobile: 640px;
 
-// Точки перелома для mobile first (min-width), по макетам 320/768/ 1120
+// Точки перелома для mobile first (min-width), по макетам 320 / 768 / 1120
 $screen-tablet: 768px;
 $screen-desktop: 1120px;
 
+// Couleur des boutons ronds du menu latéral
 $color-pink: #ff3d7f;

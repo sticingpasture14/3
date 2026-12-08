@@ -7,9 +7,9 @@
     <title>Услуги и сервисы</title>
   </head>
   <body class="page">
-    <aside class="sidebar" aria-label="Боковое меню">
+    <aside class="sidebar" id="sidebar" aria-label="Боковое меню">
       <div class="sidebar__top">
-        <button class="sidebar__button" type="button" aria-label="Закрыть меню">
+        <button class="sidebar__button sidebar__button--close" type="button" aria-label="Закрыть меню" data-panel-close>
           <img class="sidebar__icon" src="/src/assets/img/icon-close.svg" alt="" width="40" height="40" />
         </button>
         <a class="sidebar__logo" href="/" aria-label="CPS, на главную">
@@ -23,9 +23,11 @@
       <nav class="sidebar__nav" aria-label="Основное меню">
         <ul class="sidebar__list">
           <li class="sidebar__item">
-            <a class="sidebar__link sidebar__link--active" href="#" aria-current="page">Ремонт техники</a>
+            <a class="sidebar__link" href="#">Ремонт техники</a>
           </li>
-          <li class="sidebar__item"><a class="sidebar__link" href="#">Услуги и сервисы</a></li>
+          <li class="sidebar__item">
+            <a class="sidebar__link sidebar__link--active" href="#" aria-current="page">Услуги и сервисы</a>
+          </li>
           <li class="sidebar__item"><a class="sidebar__link" href="#">Корпоративным клиентам</a></li>
           <li class="sidebar__item"><a class="sidebar__link" href="#">Продавцам техники</a></li>
           <li class="sidebar__item"><a class="sidebar__link" href="#">Партнерам</a></li>
@@ -37,10 +39,10 @@
 
       <div class="sidebar__bottom">
         <div class="sidebar__contacts">
-          <a class="sidebar__button" href="#" aria-label="Позвонить">
+          <a class="sidebar__button" href="#" aria-label="Позвонить" data-panel-open="modal-call">
             <img class="sidebar__icon" src="/src/assets/img/icon-phone.svg" alt="" width="40" height="40" />
           </a>
-          <a class="sidebar__button" href="#" aria-label="Написать">
+          <a class="sidebar__button" href="#" aria-label="Написать" data-panel-open="modal-feedback">
             <img class="sidebar__icon" src="/src/assets/img/icon-chat.svg" alt="" width="40" height="40" />
           </a>
           <a class="sidebar__button" href="#" aria-label="Личный кабинет">
@@ -57,11 +59,52 @@
       </div>
     </aside>
 
+    <div class="overlay" data-panel-close></div>
+
+    <section class="modal" id="modal-feedback" role="dialog" aria-modal="true" aria-labelledby="modal-feedback-title">
+      <button class="modal__close" type="button" aria-label="Закрыть" data-panel-close>
+        <img class="modal__icon" src="/src/assets/img/icon-close.svg" alt="" width="40" height="40" />
+      </button>
+      <div class="modal__content">
+        <h2 class="modal__title" id="modal-feedback-title">Обратная связь</h2>
+        <form class="form" action="#" method="post">
+          <input class="form__input" type="text" name="name" placeholder="Имя" aria-label="Имя" />
+          <input class="form__input" type="tel" name="phone" placeholder="Телефон" aria-label="Телефон" />
+          <input class="form__input" type="email" name="email" placeholder="Электронная почта" aria-label="Электронная почта" />
+          <textarea class="form__input form__input--textarea" name="message" placeholder="Сообщение" aria-label="Сообщение" rows="4"></textarea>
+          <p class="form__agreement">
+            Нажимая «Отправить», вы даёте согласие на
+            <a class="form__link" href="#">обработку персональных данных</a> и соглашаетесь с нашей
+            <a class="form__link" href="#">политикой конфиденциальности</a>
+          </p>
+          <button class="form__submit" type="submit">Отправить <svg class="form__arrow" width="8" height="10" viewBox="0 0 8 10" fill="none" aria-hidden="true"><path d="M2 1l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="modal" id="modal-call" role="dialog" aria-modal="true" aria-labelledby="modal-call-title">
+      <button class="modal__close" type="button" aria-label="Закрыть" data-panel-close>
+        <img class="modal__icon" src="/src/assets/img/icon-close.svg" alt="" width="40" height="40" />
+      </button>
+      <div class="modal__content">
+        <h2 class="modal__title" id="modal-call-title">Заказать звонок</h2>
+        <form class="form" action="#" method="post">
+          <input class="form__input" type="tel" name="phone" placeholder="Телефон" aria-label="Телефон" />
+          <p class="form__agreement">
+            Нажимая «Отправить», вы даёте согласие на
+            <a class="form__link" href="#">обработку персональных данных</a> и соглашаетесь с нашей
+            <a class="form__link" href="#">политикой конфиденциальности</a>
+          </p>
+          <button class="form__submit" type="submit">Отправить <svg class="form__arrow" width="8" height="10" viewBox="0 0 8 10" fill="none" aria-hidden="true"><path d="M2 1l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+      </div>
+    </section>
+
     <div class="page__container">
       <header class="header">
         <div class="header__bar">
           <div class="header__start">
-            <button class="header__button" type="button" aria-label="Меню">
+            <button class="header__button" type="button" aria-label="Меню" data-panel-open="sidebar">
               <img class="header__icon" src="/src/assets/img/icon-menu.svg" alt="" width="40" height="40" />
             </button>
             <span class="header__divider header__divider--start"></span>
@@ -71,10 +114,10 @@
           </div>
           <div class="header__end">
             <div class="header__contacts">
-              <a class="header__button" href="#" aria-label="Позвонить">
+              <a class="header__button" href="#" aria-label="Позвонить" data-panel-open="modal-call">
                 <img class="header__icon" src="/src/assets/img/icon-phone.svg" alt="" width="40" height="40" />
               </a>
-              <a class="header__button" href="#" aria-label="Написать">
+              <a class="header__button" href="#" aria-label="Написать" data-panel-open="modal-feedback">
                 <img class="header__icon" src="/src/assets/img/icon-chat.svg" alt="" width="40" height="40" />
               </a>
               <a class="header__button" href="#" aria-label="Личный кабинет">

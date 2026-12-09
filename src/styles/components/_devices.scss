@@ -1,0 +1,53 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../catalog' as *;
+
+// Блок Ремонт различных видов техники
+// Телефон: слайдер. Планшет: 3 карточки, компьютер: 4. Кнопка Показать все пока только нарисована
+.devices {
+  @include section-title;
+  @include section-body;
+  @include slider-on-mobile;
+  @include cards-grid;
+  @include toggle-button;
+
+  // Сколько карточек видно: 3 на планшете и 4 на компьютере (остальные нужны слайдеру на телефоне)
+  &__slider &__item {
+    @include from-tablet {
+      &:nth-child(n + 4) {
+        display: none;
+      }
+    }
+
+    @include from-desktop {
+      &:nth-child(4) {
+        display: block;
+      }
+    }
+  }
+
+  &__card {
+    @include card-surface;
+    @include card-hover;
+    display: flex;
+    flex-direction: column; // название сверху, стрелка внизу
+    justify-content: space-between;
+    box-sizing: border-box; // высота 160px считается вместе с рамкой
+    height: 160px;
+    padding: 16px;
+    color: $color-title;
+    text-decoration: none;
+  }
+
+  &__name {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  &__arrow {
+    display: block;
+    align-self: flex-end; // стрелка в правом нижнем углу
+    width: 24px;
+    height: 24px;
+  }
+}

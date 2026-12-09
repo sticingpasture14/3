@@ -1,93 +1,15 @@
 @use '../variables' as *;
 @use '../mixins' as *;
+@use '../catalog' as *;
 
 // Блок Ремонт техники различных брендов
 // Телефон: слайдер (Swiper). Планшет и компьютер: сетка и кнопка Показать все
 .brands {
-  // Заголовок: тонкая бирюзовая линия сверху, без фона
-  &__title {
-    margin: 0;
-    padding: 20px 16px;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 16px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: $color-muted;
-    border-top: 1px solid $color-teal-light;
-
-    @include from-tablet {
-      padding: 20px 24px;
-    }
-
-    @include from-desktop {
-      padding: 20px 32px;
-    }
-  }
-
-  &__body {
-    padding: 24px 0 32px;
-
-    @include from-tablet {
-      padding: 24px 24px 32px;
-    }
-
-    @include from-desktop {
-      padding: 24px 32px 40px;
-    }
-  }
-
-  // Контейнер слайдера У него два класса: brands__slider  и swiper (библиотеки)
-  // Селекторы с двумя классами нужны, чтобы перебить старые стили .swiper-slide из _slider.scss
-  &__slider {
-    padding-left: 16px; // первый слайд стоит на 16px от края, а следующий выглядывает справа
-    --swiper-pagination-color: #555;
-    --swiper-pagination-bullet-inactive-color: #ccc;
-    --swiper-pagination-bullet-inactive-opacity: 1;
-    --swiper-pagination-bullet-size: 8px;
-    --swiper-pagination-bullet-horizontal-gap: 5px;
-
-    @include from-tablet {
-      padding-left: 0;
-      overflow: visible; // иначе у сетки обрежутся тени карточек
-    }
-  }
-
-  &__list {
-    margin: 0; // у списка <ul> по умолчанию есть отступы слева и сверху, убираем их
-    padding: 0;
-    list-style: none; // и маркеры
-
-    @include from-tablet {
-      display: grid; // на планшете и компьютере список становится сеткой
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      height: auto;
-    }
-
-    @include from-desktop {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  &__slider &__item {
-    display: block;
-    width: 240px; // при slidesPerView: авто ширина слайда задаётся в CSS
-    height: auto;
-    font-size: inherit;
-    background: none;
-
-    // На телефоне в слайдере 9 брендов, как на макете (10-й и 11-й нужны только в раскрытой сетке)
-    @include until-tablet {
-      &:nth-child(n + 10) {
-        display: none;
-      }
-    }
-
-    @include from-tablet {
-      width: auto; // ширину теперь задаёт сетка
-    }
-  }
+  @include section-title;
+  @include section-body;
+  @include slider-on-mobile;
+  @include cards-grid;
+  @include toggle-button;
 
   // Свёрнутое состояние сетки: на планшете видно 6 карточек, на компьютере 8
   &:not(&--expanded) &__item {
@@ -105,6 +27,8 @@
   }
 
   &__card {
+    @include card-surface;
+    @include card-hover;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -113,16 +37,6 @@
     padding: 0 8px 0 16px;
     color: $color-title;
     text-decoration: none;
-    background: $color-white;
-    border: 1px solid rgba($color-line, 0.6);
-    border-radius: 4px;
-    box-shadow: 0 2px 6px rgba(34, 40, 90, 0.06);
-    transition: box-shadow 0.3s ease; // тень плавно меняется при наведении
-
-    &:hover,
-    &:focus-visible {
-      box-shadow: 0 4px 12px rgba(34, 40, 90, 0.18);
-    }
   }
 
   // Логотип бренда: берёт свой размер из файла, но не выходит за карточку
@@ -140,48 +54,5 @@
     flex-shrink: 0;
     width: 24px;
     height: 24px;
-  }
-
-  // Точки слайдера: ставим под карточками (по умолчанию Swiper кладёт их поверх)
-  &__pagination {
-    position: static;
-    margin-top: 16px;
-    text-align: center;
-
-    @include from-tablet {
-      display: none; // точки нужны только на телефоне
-    }
-  }
-
-  // Кнопка Показать всес/крыть: только на планшете и компьютере
-  &__toggle {
-    display: none;
-    align-items: center;
-    gap: 16px;
-    margin-top: 16px;
-    padding: 0 0 0 6px;
-    border: 0;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 400;
-    color: $color-title;
-    background: none;
-    cursor: pointer;
-
-    @include from-tablet {
-      display: flex;
-    }
-  }
-
-  &__toggle-icon {
-    display: block;
-    width: 10px;
-    height: 10px;
-    transition: transform 0.3s ease;
-  }
-
-  // В раскрытом состоянии стрелка кнопки смотрит вверх
-  &--expanded &__toggle-icon {
-    transform: rotate(180deg);
   }
 }

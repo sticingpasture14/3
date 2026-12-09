@@ -3,12 +3,13 @@
 
 .page {
   min-height: 100vh;
+  font-family: $font-main; // шрифт всей страницы
   font-weight: 300;
   color: $color-body;
   background: $color-page-bg;
 
   @include from-desktop {
-    padding-left: $sidebar-width-desktop; // оставляет место под меню, оно закреплено слева
+    padding-left: $sidebar-width-desktop; // оставляем место под меню, оно закреплено слева
   }
 
   &__container {

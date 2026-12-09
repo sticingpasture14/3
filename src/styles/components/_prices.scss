@@ -1,0 +1,196 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../catalog' as *;
+
+// Блок Цены на услуги
+// Телефон: слайдер карточек. Планшет и компьютер: таблица. Разметка одна, меняются только стили
+.prices {
+  // Колонки таблицы: услуга, цена, срок, кнопка (одинаковые у шапки и у строк)
+  --prices-columns: minmax(0, 1fr) 90px 100px 110px;
+
+  @include from-desktop {
+    --prices-columns: minmax(0, 1fr) 160px 160px 120px;
+  }
+
+  @include section-title;
+  @include section-body;
+  @include slider-on-mobile;
+
+  // Шапка таблицы (Ремонтные услуги/Цена/Срок) нужна только на планшете и компьютере
+  &__head {
+    display: none;
+
+    @include from-tablet {
+      display: grid;
+      grid-template-columns: var(--prices-columns);
+      gap: 16px;
+      padding: 0 20px 12px;
+      font-size: 12px;
+      line-height: 16px;
+      color: $color-muted;
+    }
+  }
+
+  // Список: на телефоне это «рельса» слайдера, на планшете и компьютере белая панель таблицы
+  &__list {
+    @include from-tablet {
+      display: block;
+      box-sizing: border-box; // у .swiper-wrapper по умолчанию content-box, и padding делал панель шире страницы
+      height: auto;
+      padding: 0 20px;
+      background: $color-white;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(34, 40, 90, 0.06);
+    }
+  }
+
+  // Строка: на телефоне карточка 2 на 2, на планшете и компьютере строка таблицы
+  &__slider &__item {
+    @include card-surface;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    box-sizing: border-box;
+    padding: 16px;
+
+    @include from-tablet {
+      grid-template-columns: var(--prices-columns);
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid rgba($color-line, 0.6);
+      border-radius: 0;
+      box-shadow: none;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  &__service,
+  &__price,
+  &__term {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: $color-title;
+  }
+
+  &__service,
+  &__price {
+    grid-column: 1 / -1; // на телефоне занимают всю ширину карточки
+
+    @include from-tablet {
+      grid-column: auto;
+    }
+  }
+
+  &__term {
+    grid-column: 1;
+
+    @include from-tablet {
+      grid-column: auto;
+    }
+  }
+
+  // Подпись внутри ячейки: на телефоне видна, на планшете и компьютере скрыта визуально
+  // (шапка таблицы её заменяет, но скринридер подпись по-прежнему читает)
+  &__label {
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+    color: $color-muted;
+
+    @include from-tablet {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  // Розовая кнопка Заказать
+  &__order {
+    display: inline-flex;
+    grid-column: 2;
+    align-items: center;
+    align-self: end; // на телефоне кнопка стоит внизу карточки, справа от срока
+    justify-self: end;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: $color-white;
+    text-decoration: none;
+    background: $color-pink;
+    transition: filter 0.3s ease; // плавное изменение при наведении
+
+    @include from-tablet {
+      grid-column: auto;
+      align-self: center;
+    }
+
+    &:hover,
+    &:focus-visible {
+      filter: brightness(1.15);
+    }
+
+    // Стрелка > рисуется рамкой: две стороны квадрата, повёрнутого на 45
+    &::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-top: 1.6px solid currentColor;
+      border-right: 1.6px solid currentColor;
+      transform: rotate(45deg);
+    }
+  }
+
+  // Примечание под таблицей и ссылка на коммерческое предложение
+  &__note {
+    max-width: 440px;
+    margin: 24px 16px 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: $color-body;
+
+    @include from-tablet {
+      margin: 24px 0 0;
+    }
+  }
+
+  &__offer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 16px 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: $color-title;
+    text-decoration: none;
+
+    @include from-tablet {
+      margin: 16px 0 0;
+    }
+
+    &::after {
+      content: '';
+      flex-shrink: 0;
+      width: 5px;
+      height: 5px;
+      border-top: 1.6px solid $color-pink;
+      border-right: 1.6px solid $color-pink;
+      transform: rotate(45deg);
+    }
+  }
+}

@@ -1,10 +1,15 @@
 @use '../variables' as *;
+@use '../mixins' as *;
 
 .page {
   min-height: 100vh;
   font-weight: 300;
   color: $color-body;
   background: $color-page-bg;
+
+  @include from-desktop {
+    padding-left: $sidebar-width-desktop; // оставляет место под меню, оно закреплено слева
+  }
 
   &__container {
     max-width: $page-width;

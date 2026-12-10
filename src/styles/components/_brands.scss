@@ -33,8 +33,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    height: 56px;
-    padding: 0 8px 0 16px;
+    box-sizing: border-box; // высота 72px считается вместе с рамкой
+    height: 72px;
+    padding: 0 16px;
     color: $color-title;
     text-decoration: none;
   }
@@ -52,7 +53,7 @@
   &__arrow {
     display: block;
     flex-shrink: 0;
-    width: 24px;
-    height: 24px;
+    width: 40px;
+    height: 40px;
   }
 }

@@ -6,10 +6,12 @@
 // Телефон: слайдер карточек. Планшет и компьютер: таблица. Разметка одна, меняются только стили
 .prices {
   // Колонки таблицы: услуга, цена, срок, кнопка (одинаковые у шапки и у строк)
-  --prices-columns: minmax(0, 1fr) 90px 100px 110px;
+  --prices-columns: minmax(0, 1fr) 100px 107px 124px;
+  --prices-padding: 16px; // боковые отступы внутри белой панели
 
   @include from-desktop {
-    --prices-columns: minmax(0, 1fr) 160px 160px 120px;
+    --prices-columns: minmax(0, 1fr) 230px 190px 124px;
+    --prices-padding: 24px;
   }
 
   @include section-title;
@@ -23,8 +25,7 @@
     @include from-tablet {
       display: grid;
       grid-template-columns: var(--prices-columns);
-      gap: 16px;
-      padding: 0 20px 12px;
+      padding: 0 var(--prices-padding) 12px;
       font-size: 12px;
       line-height: 16px;
       color: $color-muted;
@@ -37,7 +38,7 @@
       display: block;
       box-sizing: border-box; // у .swiper-wrapper по умолчанию content-box, и padding делал панель шире страницы
       height: auto;
-      padding: 0 20px;
+      padding: 0 var(--prices-padding);
       background: $color-white;
       border-radius: 4px;
       box-shadow: 0 2px 6px rgba(34, 40, 90, 0.06);
@@ -56,8 +57,8 @@
     @include from-tablet {
       grid-template-columns: var(--prices-columns);
       align-items: center;
-      gap: 16px;
-      padding: 12px 0;
+      gap: 0;
+      padding: 16px 0; // высота строки около 66px, как на макете
       background: none;
       border: 0;
       border-bottom: 1px solid rgba($color-line, 0.6);
@@ -88,6 +89,12 @@
     }
   }
 
+  &__service {
+    @include from-tablet {
+      padding-right: 16px; // длинное название не прилипает к колонке с ценой
+    }
+  }
+
   &__term {
     grid-column: 1;
 
@@ -114,7 +121,7 @@
     }
   }
 
-  // Розовая кнопка Заказать
+  // кнопка Заказать
   &__order {
     display: inline-flex;
     grid-column: 2;
